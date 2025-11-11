@@ -174,4 +174,14 @@ public class CalcTest {
     void t28() {
         assertThat(Calc.run("3 * 1 + (1 - (4 * 1 - (1 - 1)))")).isEqualTo(0);
     }
+
+    //debug
+    @Test
+    @DisplayName("2 * 2 * 2 * 2 * 2 == 32")
+    void t29(){ assertThat(Calc.run("2 * 2 * 2 * 2 * 2")).isEqualTo(32); }
+
+//    debug
+    @Test
+    @DisplayName("2 * 2 * 2 * 2 == 16")
+    void t30(){ assertThat(Calc.run("2 * 2 * 2 * 2")).isEqualTo(16); }
 }
