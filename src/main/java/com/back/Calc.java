@@ -45,12 +45,13 @@ public class Calc {
         Pattern pattern = Pattern.compile("(-?\\d+)\\s?\\*\\s?(-?\\d+)");
         Matcher matcher = pattern.matcher(input);
 
+        System.out.println("구분======");
         String result = "";
         while(matcher.find()){
-            //System.out.println(matcher.group(1));
-            //System.out.println(matcher.group(2));
+            System.out.println(matcher.group(1));
+            System.out.println(matcher.group(2));
             int mul = Integer.parseInt(matcher.group(1)) * Integer.parseInt(matcher.group(2));
-            result = matcher.replaceAll(String.valueOf(mul));
+            result = input.substring(0,matcher.start()) + String.valueOf(mul) + input.substring(matcher.end());
         }
         System.out.println(result);
 
