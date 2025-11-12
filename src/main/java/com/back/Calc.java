@@ -1,14 +1,12 @@
 package com.back;
 
-import java.util.Arrays;
-import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Calc {
     public static int run(String input) {
         if (input.contains("(")){
-            return returnSum(returnBrace(input));
+            return returnSum(returnMulBrace(input));
         }
         else if (input.contains("*")){
             return returnSum(returnMul(input));
@@ -60,20 +58,23 @@ public class Calc {
         return returnMul(result);
     }
 
-    private static String returnBrace(String input){
+    private static String returnMulBrace(String input){
+        System.out.println("=====mulbrace");
+        System.out.println(input);
         if (!input.contains("(")){
             return String.valueOf(returnSum(returnMul(input)));
         }
-        System.out.println("구분=====brace");
-        Pattern pattern = Pattern.compile("\\((.+)\\)");
+
+        Pattern pattern = Pattern.compile("\\(([^()]*)\\)");
         Matcher matcher = pattern.matcher(input);
+
         String result = "";
-        while(matcher.find()){
+        if(matcher.find()){
             //String replacement = String.valueOf(returnSum(returnMul(matcher.group(1))));
-            result = input.substring(0,matcher.start()) + returnBrace(matcher.group(1)) + input.substring(matcher.end());
+            result = input.substring(0,matcher.start()) + returnMulBrace(matcher.group(1)) + input.substring(matcher.end());
         }
         System.out.println(result);
 
-        return returnBrace(result);
+        return returnMulBrace(result);
     }
 }
