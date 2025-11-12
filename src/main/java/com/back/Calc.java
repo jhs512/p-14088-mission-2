@@ -7,9 +7,11 @@ import java.util.regex.Pattern;
 
 public class Calc {
     public static int run(String input) {
-        if (input.contains("*")){
-            String result = returnMul(input);
-            return returnSum(result);
+        if (input.contains("(")){
+            return returnSum(returnBrace(input));
+        }
+        else if (input.contains("*")){
+            return returnSum(returnMul(input));
         }else{
             return returnSum(input);
         }
@@ -45,16 +47,32 @@ public class Calc {
         Pattern pattern = Pattern.compile("(-?\\d+)\\s?\\*\\s?(-?\\d+)");
         Matcher matcher = pattern.matcher(input);
 
-        System.out.println("구분======");
+        //System.out.println("구분======");
         String result = "";
         while(matcher.find()){
-            System.out.println(matcher.group(1));
-            System.out.println(matcher.group(2));
+            //System.out.println(matcher.group(1));
+            //System.out.println(matcher.group(2));
             int mul = Integer.parseInt(matcher.group(1)) * Integer.parseInt(matcher.group(2));
             result = input.substring(0,matcher.start()) + String.valueOf(mul) + input.substring(matcher.end());
         }
-        System.out.println(result);
+        //System.out.println(result);
 
         return returnMul(result);
+    }
+
+    private static String returnBrace(String input){
+        if (!input.contains("(")){
+            return input;
+        }
+        System.out.println("구분=====brace");
+        Pattern pattern = Pattern.compile("\\((.+)\\)");
+        Matcher matcher = pattern.matcher(input);
+        String result = "";
+        while(matcher.find()){
+            result = input.substring(0,matcher.start()) + matcher.group(1) + input.substring(matcher.end());
+        }
+        System.out.println(result);
+
+        return returnBrace(result);
     }
 }
