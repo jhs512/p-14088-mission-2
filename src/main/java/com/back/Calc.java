@@ -1,14 +1,16 @@
 package com.back;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Calc {
     public static int run(String input) {
         if (input.contains("*")){
-            String[] s = input.split("\\*");
-            int mul = 1;
-            for(String part : s){
-                mul *= Integer.parseInt(part.trim());
-            }
-            return mul;
+            String result = returnMul(input);
+
+            return returnSum(result);
         }else{
             return returnSum(input);
         }
@@ -16,7 +18,7 @@ public class Calc {
     }
 
     private static int returnSum(String s) {
-        if (s.chars().allMatch(Character::isDigit)){
+        if (s.trim().matches("^[+-]?\\d+$")){
             return Integer.parseInt(s.trim());
         }
         if (!s.contains("+")){
@@ -35,5 +37,24 @@ public class Calc {
         }
         String[] plusSplit = s.split("\\+",2);
         return returnSum(plusSplit[0]) + returnSum(plusSplit[1]);
+    }
+
+    private static String returnMul(String input){
+        if (!input.contains("*")){
+            return input;
+        }
+        Pattern pattern = Pattern.compile("(-?\\d+)\\s?\\*\\s?(-?\\d+)");
+        Matcher matcher = pattern.matcher(input);
+
+        String result = "";
+        while(matcher.find()){
+            //System.out.println(matcher.group(1));
+            //System.out.println(matcher.group(2));
+            int mul = Integer.parseInt(matcher.group(1)) * Integer.parseInt(matcher.group(2));
+            result = matcher.replaceAll(String.valueOf(mul));
+        }
+        System.out.println(result);
+
+        return returnMul(result);
     }
 }
