@@ -9,7 +9,6 @@ public class Calc {
     public static int run(String input) {
         if (input.contains("*")){
             String result = returnMul(input);
-
             return returnSum(result);
         }else{
             return returnSum(input);
