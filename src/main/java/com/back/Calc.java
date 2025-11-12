@@ -62,14 +62,15 @@ public class Calc {
 
     private static String returnBrace(String input){
         if (!input.contains("(")){
-            return input;
+            return String.valueOf(returnSum(returnMul(input)));
         }
         System.out.println("구분=====brace");
         Pattern pattern = Pattern.compile("\\((.+)\\)");
         Matcher matcher = pattern.matcher(input);
         String result = "";
         while(matcher.find()){
-            result = input.substring(0,matcher.start()) + matcher.group(1) + input.substring(matcher.end());
+            //String replacement = String.valueOf(returnSum(returnMul(matcher.group(1))));
+            result = input.substring(0,matcher.start()) + returnBrace(matcher.group(1)) + input.substring(matcher.end());
         }
         System.out.println(result);
 
